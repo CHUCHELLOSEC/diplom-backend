@@ -241,3 +241,24 @@ Authorization: Basic base64(login:password)
 - [MapStruct Documentation](https://mapstruct.org/documentation/)
 - [Liquibase Documentation](https://docs.liquibase.com/)
 - [springdoc-openapi](https://springdoc.org/)
+
+## Работа в IntelliJ IDEA
+
+Проект открывается в IntelliJ IDEA как обычный Maven-проект: достаточно выбрать папку
+репозитория (`File → Open`) и дождаться импорта `pom.xml`. Project SDK — JDK 27
+(в проекте задан `java.version=17`).
+
+- **Сборка:** `Build → Build Project` или `mvnw.cmd package` в терминале.
+- **Запуск:** готовая run-конфигурация `AdsApplication` (Spring Boot). Перед запуском
+  создайте базу данных: `psql -U postgres -c "CREATE DATABASE ads;"`.
+- **Тесты:** `mvnw.cmd test` — 54 теста (интеграционные на MockMvc + H2 и unit-тесты мапперов).
+- **Swagger UI:** <http://localhost:8080/swagger-ui.html>, администратор `admin@skypro.ru` / `admin12345`.
+
+### MCP-интеграция с агентом
+
+В IDEA включён встроенный MCP-сервер (`Settings → AI → MCP Server`). Агент DSH
+подключается к нему и может собирать проект, запускать инспекции, искать символы,
+делать рефакторинги и отлаживать код — не выходя из IDE.
+
+Этот репозиторий и данный pull request созданы из IntelliJ IDEA: коммиты и push
+выполнены через встроенный терминал IDE, pull request — через её MCP-инструменты.
