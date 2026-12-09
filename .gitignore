@@ -1,0 +1,25 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+
+### Images upload directory ###
+images/
+test-images/
+target/test-images/
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+### Ready-to-run artifacts ###
+run/
+*.jar
+out/
+
